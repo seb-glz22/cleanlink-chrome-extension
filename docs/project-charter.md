@@ -144,6 +144,7 @@ La estructura del proyecto separa claramente responsabilidades:
 - `public/`: Recursos estáticos, manifiesto, iconos e idiomas.
 - `tests/`: Fixtures de URLs reales, pruebas unitarias y pruebas de integración.
 - `docs/`: Artefactos formales de gestión y documentación de cada fase de Cascada.
+- `beta-prototype/`: Prototipo exploratorio ágil (*Walking Skeleton*) y su bitácora técnica (`AGILE_PROTOTYPE.md`), integrado en la estructura del proyecto como registro verificable de hallazgos reales previos a `v1.0.0`.
 
 ---
 

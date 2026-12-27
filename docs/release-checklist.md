@@ -34,7 +34,8 @@
 - [x] `docs/architecture.md` aprobado y actualizado con `ADR-008` (Fase 3).
 - [x] `docs/test-plan.md` completado con reporte de QA (Fase 5).
 - [x] `README.md`, `CHANGELOG.md` y `LICENSE` completados (Fase 6).
-- [x] `.github/workflows/ci.yml`, `.github/PULL_REQUEST_TEMPLATE.md` y `.gitignore` listos para GitHub.
+- [x] `beta-prototype/` y su bitácora ágil (`beta-prototype/AGILE_PROTOTYPE.md`) integrados en la estructura oficial del repositorio.
+- [x] `.github/workflows/ci.yml`, `.github/workflows/release.yml` (publicación automática de GitHub Releases con `.zip`), `.github/PULL_REQUEST_TEMPLATE.md` y `.gitignore` listos en GitHub.
 
 ## 4. Pasos para Publicación en Chrome Web Store *(Opcional)*
 

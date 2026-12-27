@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CleanLink Beta</title>
+    <style>
+      body {
+        min-width: 280px;
+        max-width: 340px;
+        margin: 12px;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 13px;
+      }
+
+      button {
+        width: 100%;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+
+      #status {
+        margin: 10px 0 0;
+        font-weight: 600;
+      }
+
+      #details {
+        margin: 8px 0 0;
+        font-size: 12px;
+        word-break: break-all;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="clean-btn" type="button">Limpiar enlace copiado</button>
+    <p id="status" aria-live="polite"></p>
+    <pre id="details" hidden></pre>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

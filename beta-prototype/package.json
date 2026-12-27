@@ -1,0 +1,19 @@
+{
+  "name": "beta-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototipo beta funcional de CleanLink (Chrome Extension MV3)",
+  "type": "module",
+  "scripts": {
+    "build": "vite build --configLoader native",
+    "test": "vitest run --configLoader native",
+    "test:watch": "vitest --configLoader native",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

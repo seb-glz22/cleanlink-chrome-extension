@@ -1,0 +1,87 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag de versión a publicar (ej. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run quality checks
+        run: |
+          npm run typecheck
+          npm run lint
+          npm run format:check
+          npm run test:coverage
+
+      - name: Build & package extension
+        run: |
+          npm run build
+          npm run package
+
+      - name: Prepare release notes
+        id: notes
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          VERSION="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          node --input-type=module - "$VERSION" "$TAG" <<'EOF'
+          import { readFileSync, writeFileSync } from 'node:fs';
+
+          const [version, tag] = process.argv.slice(2);
+          const changelog = readFileSync('CHANGELOG.md', 'utf8');
+          const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const pattern = new RegExp(`## \\[${escaped}\\][^\\n]*\\n([\\s\\S]*?)(?=\\n## \\[|$)`);
+          const match = changelog.match(pattern);
+          const body = match ? match[1].trim() : `Lanzamiento CleanLink ${tag}`;
+          const installNote = [
+            '',
+            '### Instalación rápida en Google Chrome',
+            '1. Descarga el archivo `.zip` adjunto y descomprímelo en una carpeta local.',
+            '2. Abre `chrome://extensions/`, activa **Modo de desarrollador** y haz clic en **Cargar sin empaquetar** seleccionando la carpeta descomprimida.',
+            '',
+          ].join('\n');
+
+          writeFileSync('release-notes.md', `${body}\n${installNote}`, 'utf8');
+          EOF
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.notes.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release/*.zip --clobber
+            gh release edit "$TAG" --title "CleanLink $TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" release/*.zip \
+              --title "CleanLink $TAG" \
+              --notes-file release-notes.md
+          fi

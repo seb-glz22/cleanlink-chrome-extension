@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "CleanLink Beta",
+  "version": "0.1.0",
+  "description": "Prototipo beta: limpia trackers del enlace copiado en el portapapeles con un clic.",
+  "permissions": ["clipboardRead", "clipboardWrite"],
+  "action": {
+    "default_title": "CleanLink Beta",
+    "default_popup": "src/popup/popup.html"
+  }
+}

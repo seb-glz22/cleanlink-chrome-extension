@@ -1,15 +1,15 @@
-# Prototipo exploratorio local (no forma parte del repositorio de producción)
-beta-prototype/
-
 # Dependencias
 node_modules/
+beta-prototype/node_modules/
 
 # Salidas de build, cobertura y empaquetado
 dist/
+beta-prototype/dist/
 coverage/
 release/
 
-# Archivos temporales y del SO
+# Archivos temporales y de sesión local
+beta-prototype/resume-session.txt
 *.log
 npm-debug.log*
 .DS_Store
