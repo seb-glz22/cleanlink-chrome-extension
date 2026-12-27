@@ -1,0 +1,132 @@
+{
+  "extName": {
+    "message": "CleanLink",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Remove marketing and profile trackers from the link copied to your clipboard in one click, 100% locally.",
+    "description": "Short description for Chrome Web Store and chrome://extensions"
+  },
+  "popupSubtitle": {
+    "message": "Clean trackers 100% locally",
+    "description": "Popup header subtitle"
+  },
+  "cleanButtonLabel": {
+    "message": "Clean copied link",
+    "description": "Primary action button label"
+  },
+  "cleanButtonWorking": {
+    "message": "Cleaning...",
+    "description": "Button label while processing clipboard"
+  },
+  "privacyBadge": {
+    "message": "100% local · 0 network requests",
+    "description": "Privacy note in popup footer"
+  },
+  "detailsRemovedLabel": {
+    "message": "Removed trackers",
+    "description": "Label for removed trackers chips"
+  },
+  "detailsUrlLabel": {
+    "message": "Resulting link",
+    "description": "Label for cleaned URL box"
+  },
+  "statusLoadingTitle": {
+    "message": "Checking clipboard...",
+    "description": "Loading status while reading clipboard"
+  },
+  "statusCleanedSingleTitle": {
+    "message": "1 tracker removed",
+    "description": "Title when 1 tracker is removed"
+  },
+  "statusCleanedPluralTitle": {
+    "message": "$COUNT$ trackers removed",
+    "description": "Title when multiple trackers are removed",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusCleanedMessage": {
+    "message": "The clean link has been copied back to your clipboard.",
+    "description": "Confirmation after writing cleaned link"
+  },
+  "statusAlreadyCleanTitle": {
+    "message": "Link is already clean",
+    "description": "Title when no trackers were found"
+  },
+  "statusAlreadyCleanMessage": {
+    "message": "No tracking parameters were detected.",
+    "description": "Message when no trackers were found"
+  },
+  "statusEmptyTitle": {
+    "message": "Clipboard is empty",
+    "description": "Title when clipboard has no text"
+  },
+  "statusEmptyMessage": {
+    "message": "Copy a link first and try again.",
+    "description": "Hint when clipboard is empty"
+  },
+  "statusInvalidTitle": {
+    "message": "Invalid link",
+    "description": "Title for non-HTTP/HTTPS clipboard content"
+  },
+  "statusInvalidMalformed": {
+    "message": "The copied text is not a valid URL.",
+    "description": "Error when text fails URL parsing"
+  },
+  "statusInvalidProtocol": {
+    "message": "Unsupported protocol ($PROTOCOL$). Only http:// and https:// links are supported.",
+    "description": "Error for unsupported URL schemes",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "ftp:"
+      }
+    }
+  },
+  "statusShortenedTitle": {
+    "message": "Server-side redirect ($PLATFORM$)",
+    "description": "Warning title for server-side tracking short links or opaque ad redirects",
+    "placeholders": {
+      "platform": {
+        "content": "$1",
+        "example": "Google Ads"
+      }
+    }
+  },
+  "statusShortenedTikTok": {
+    "message": "Your profile attribution is hidden inside TikTok's server redirect. Open it in a tab first (ideally Incognito), copy the full URL, and clean it again.",
+    "description": "Guidance for TikTok mobile short links"
+  },
+  "statusShortenedAmazon": {
+    "message": "This Amazon short link may hide a ref or affiliate tag in its redirect. Open it first, copy the full product URL, and clean it again.",
+    "description": "Guidance for Amazon short links"
+  },
+  "statusShortenedGoogleAds": {
+    "message": "This Google Ads sponsored link hides the real destination on Google's servers (empty adurl) and cannot be extracted offline. Open it first, copy the final URL, and clean it again.",
+    "description": "Guidance for opaque Google Ads sponsored links"
+  },
+  "statusErrorTitle": {
+    "message": "Clipboard access error",
+    "description": "Generic clipboard error title"
+  },
+  "statusClipboardUnavailable": {
+    "message": "The Clipboard API is unavailable in this context.",
+    "description": "Error if navigator.clipboard is missing"
+  },
+  "statusClipboardReadError": {
+    "message": "Could not read from the clipboard.",
+    "description": "Error reading clipboard"
+  },
+  "statusClipboardWriteError": {
+    "message": "The link was cleaned, but could not be written back to the clipboard.",
+    "description": "Error writing clipboard"
+  },
+  "statusUnexpectedError": {
+    "message": "An unexpected error occurred while processing the link.",
+    "description": "Fallback unexpected error message"
+  }
+}

@@ -1,0 +1,17 @@
+# Prototipo exploratorio local (no forma parte del repositorio de producción)
+beta-prototype/
+
+# Dependencias
+node_modules/
+
+# Salidas de build, cobertura y empaquetado
+dist/
+coverage/
+release/
+
+# Archivos temporales y del SO
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.zip

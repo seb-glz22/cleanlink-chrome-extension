@@ -1,0 +1,185 @@
+{
+  "cleanedCases": [
+    {
+      "name": "Campañas UTM y click IDs globales (incluyendo mayúsculas)",
+      "input": "https://example.com/articulo?utm_source=newsletter&utm_medium=email&fbclid=IwAR123&gclid=xyz&UTM_CAMPAIGN=launch",
+      "expected": "https://example.com/articulo",
+      "expectedRemoved": ["utm_source", "utm_medium", "fbclid", "gclid", "UTM_CAMPAIGN"]
+    },
+    {
+      "name": "Instagram Reel web con tracker rotativo jplx",
+      "input": "https://www.instagram.com/reel/DhS5v9POPtg/?utm_source=ig_web_copy_link&jplx=NTc4MTIwNjQ2YQ==",
+      "expected": "https://www.instagram.com/reel/DhS5v9POPtg/",
+      "expectedRemoved": ["utm_source", "jplx"]
+    },
+    {
+      "name": "Instagram Reel iOS con tracker rotativo avpt",
+      "input": "https://www.instagram.com/reel/Df6zcRfRBQ1/?avpt=cTN3N2N5ZHl2emM4",
+      "expected": "https://www.instagram.com/reel/Df6zcRfRBQ1/",
+      "expectedRemoved": ["avpt"]
+    },
+    {
+      "name": "Instagram carrusel preservando img_index",
+      "input": "https://www.instagram.com/p/C123456/?igsh=MzRlODBiNWFlZA==&zxyq=rotativo&img_index=2",
+      "expected": "https://www.instagram.com/p/C123456/?img_index=2",
+      "expectedRemoved": ["igsh", "zxyq"]
+    },
+    {
+      "name": "Amazon.es producto patrocinado real con /ref en ruta y aref/sp_csd/psc",
+      "input": "https://www.amazon.es/Caf%C3%A9-Quind%C3%ADo-Colombiano-G%C3%A9nova-Grano/dp/B01MZGUY8B/ref=sr_1_3_sspa?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=9Y6AQSNOWQF0&dib=eyJ2IjoiMSJ9.abc&dib_tag=se&keywords=cafe+quindio&qid=1798394453&sprefix=cafe+quindio%2Caps%2C116&sr=8-3-spons&aref=tk0GUO44pS&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1",
+      "expected": "https://www.amazon.es/Caf%C3%A9-Quind%C3%ADo-Colombiano-G%C3%A9nova-Grano/dp/B01MZGUY8B",
+      "expectedRemoved": [
+        "path:ref=sr_1_3_sspa",
+        "__mk_es_ES",
+        "crid",
+        "dib",
+        "dib_tag",
+        "keywords",
+        "qid",
+        "sprefix",
+        "sr",
+        "aref",
+        "sp_csd",
+        "psc"
+      ]
+    },
+    {
+      "name": "Amazon búsqueda preservando parámetro funcional k",
+      "input": "https://www.amazon.es/s?k=cafe+quindio&__mk_es_ES=%C3%85M&crid=9Y6AQSNOWQF0&sprefix=cafe&ref=nb_sb_noss_1",
+      "expected": "https://www.amazon.es/s?k=cafe+quindio",
+      "expectedRemoved": ["__mk_es_ES", "crid", "sprefix", "ref"]
+    },
+    {
+      "name": "YouTube preservando v y t (timestamp)",
+      "input": "https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=abc123XYZ&t=42s&feature=shared",
+      "expected": "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s",
+      "expectedRemoved": ["si", "feature"]
+    },
+    {
+      "name": "TikTok video completo eliminando sec_uid, u_code y user_id",
+      "input": "https://www.tiktok.com/@creator/video/7123456789?is_from_webapp=1&sender_device=pc&_r=1&_t=8pX123&u_code=d123abc&sec_uid=MS4wLjABAAAAxyz&user_id=68123456789&share_author_id=68123456789&web_id=723456",
+      "expected": "https://www.tiktok.com/@creator/video/7123456789",
+      "expectedRemoved": [
+        "is_from_webapp",
+        "sender_device",
+        "_r",
+        "_t",
+        "u_code",
+        "sec_uid",
+        "user_id",
+        "share_author_id",
+        "web_id"
+      ]
+    },
+    {
+      "name": "X/Twitter eliminando s y t",
+      "input": "https://x.com/usuario/status/123456789?s=20&t=AbCdEfGh",
+      "expected": "https://x.com/usuario/status/123456789",
+      "expectedRemoved": ["s", "t"]
+    },
+    {
+      "name": "Blog genérico preservando ?s= de búsqueda",
+      "input": "https://mi-blog.example.com/?s=typescript&utm_source=x",
+      "expected": "https://mi-blog.example.com/?s=typescript",
+      "expectedRemoved": ["utm_source"]
+    },
+    {
+      "name": "Spotify preservando timestamp t",
+      "input": "https://open.spotify.com/episode/4cOdK2wGLETKBW3PvgPWqT?si=9f8e7d6c&t=95&rand_id=xyz",
+      "expected": "https://open.spotify.com/episode/4cOdK2wGLETKBW3PvgPWqT?t=95",
+      "expectedRemoved": ["si", "rand_id"]
+    },
+    {
+      "name": "Facebook con prefijo __cft__ y mibextid",
+      "input": "https://www.facebook.com/share/p/12345/?mibextid=wwXIfr&rdid=abc&__cft__[0]=AZX123",
+      "expected": "https://www.facebook.com/share/p/12345/",
+      "expectedRemoved": ["mibextid", "rdid", "__cft__[0]"]
+    },
+    {
+      "name": "LinkedIn con mayúsculas mixtas (trkInfo, lipi)",
+      "input": "https://www.linkedin.com/posts/alguien_post-123?utm_source=share&trkInfo=abc&lipi=urn%3Ali",
+      "expected": "https://www.linkedin.com/posts/alguien_post-123",
+      "expectedRemoved": ["utm_source", "trkInfo", "lipi"]
+    },
+    {
+      "name": "Reddit preservando context en comentarios",
+      "input": "https://www.reddit.com/r/programming/comments/abc123/titulo/?context=3&rdt=555&share_id=xyz",
+      "expected": "https://www.reddit.com/r/programming/comments/abc123/titulo/?context=3",
+      "expectedRemoved": ["rdt", "share_id"]
+    },
+    {
+      "name": "Amazon.es abierto desde Google Shopping (mcid, tag, hv*, th=1, /ref=asc_df_...)",
+      "input": "https://www.amazon.es/Caf%C3%A9-Quind%C3%ADo-Colombiano-Gourmet-Grano/dp/B07D61QMHD/ref=asc_df_B07D61QMHD?mcid=d222a3c9b3fe37099aa5fec82596c4bb&tag=googshopes-21&linkCode=df0&hvadid=782967688297&hvpos=&hvnetw=g&hvrand=2677787493554591742&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9049172&hvtargid=pla-2455457750301&hvcampaign=23232170073&hvocijid=2677787493554591742-B07D61QMHD-&hvexpln=0&th=1",
+      "expected": "https://www.amazon.es/Caf%C3%A9-Quind%C3%ADo-Colombiano-Gourmet-Grano/dp/B07D61QMHD",
+      "expectedRemoved": [
+        "path:ref=asc_df_B07D61QMHD",
+        "mcid",
+        "tag",
+        "linkCode",
+        "hvadid",
+        "hvpos",
+        "hvnetw",
+        "hvrand",
+        "hvpone",
+        "hvptwo",
+        "hvqmt",
+        "hvdev",
+        "hvdvcmdl",
+        "hvlocint",
+        "hvlocphy",
+        "hvtargid",
+        "hvcampaign",
+        "hvocijid",
+        "hvexpln",
+        "th"
+      ]
+    },
+    {
+      "name": "Google Ads aclk con adurl embebido hacia Amazon (desenvuelto + limpieza)",
+      "input": "https://www.google.com/aclk?sa=L&gclid=Cj0KCQi&adurl=https%3A%2F%2Fwww.amazon.es%2Fdp%2FB07D61QMHD%2Fref%3Dasc_df_B07D61QMHD%3Ftag%3Dgoogshopes-21%26mcid%3Dabc",
+      "expected": "https://www.amazon.es/dp/B07D61QMHD",
+      "expectedRemoved": ["redirect:google-ads", "path:ref=asc_df_B07D61QMHD", "tag", "mcid"]
+    },
+    {
+      "name": "Google Search /url con q embebido",
+      "input": "https://www.google.com/url?q=https%3A%2F%2Fexample.com%2Fguia%3Futm_source%3Dgoogle&sa=U&ved=2ah",
+      "expected": "https://example.com/guia",
+      "expectedRemoved": ["redirect:google-url", "utm_source"]
+    },
+    {
+      "name": "Facebook outbound redirect l.facebook.com/l.php?u=...",
+      "input": "https://l.facebook.com/l.php?u=https%3A%2F%2Fexample.com%2Fnota%3Ffbclid%3DIwAR99&h=AT0xyz",
+      "expected": "https://example.com/nota",
+      "expectedRemoved": ["redirect:meta-outbound", "fbclid"]
+    },
+    {
+      "name": "YouTube outbound redirect youtube.com/redirect?q=...",
+      "input": "https://www.youtube.com/redirect?event=video_description&redir_token=QUFF&q=https%3A%2F%2Fexample.com%2F%3Futm_campaign%3Dyt",
+      "expected": "https://example.com/",
+      "expectedRemoved": ["redirect:youtube-redirect", "utm_campaign"]
+    },
+    {
+      "name": "Preservación de fragmento #hash y claves duplicadas",
+      "input": "https://docs.example.com/guide?utm_source=a&utm_source=b&id=1#install",
+      "expected": "https://docs.example.com/guide?id=1#install",
+      "expectedRemoved": ["utm_source"]
+    }
+  ],
+  "alreadyCleanCases": [
+    "https://docs.example.com/search?q=chrome+mv3&page=2",
+    "  https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s  ",
+    "https://www.instagram.com/reel/Df6zcRfRBQ1/"
+  ],
+  "shortenedCases": [
+    { "input": "https://vm.tiktok.com/ZMh1Ab2Cd/", "platform": "tiktok" },
+    { "input": "https://vt.tiktok.com/ZSh1Ab2Cd/?utm_source=copy", "platform": "tiktok" },
+    { "input": "https://www.tiktok.com/t/ZP8abc123/", "platform": "tiktok" },
+    { "input": "https://a.co/d/01AbCdEf", "platform": "amazon" },
+    { "input": "https://amzn.eu/d/01AbCdEf", "platform": "amazon" },
+    { "input": "https://amzn.to/3AbCdEf", "platform": "amazon" },
+    {
+      "input": "https://www.google.com/aclk?sa=L&ai=DChsSEwj_gNHfnvSYAxXnkYMHHe5EL4kYACICCAEQBhoCZWY&co=1&ase=2&gclid=Cj0KCQiAi8PZBhDKARIsAMAwa62XAkGUxTnwRe80S-67_2f71i6wxjHurhhTaoZnb7sPQJxolb0bnC4aAl7tEALw_wcB&cid=CAASuwHkaBsgDpLALCJnvmuZWcDTPLtoAeqGd5g16xm_QB4Ft56n6bOXiGLNmTHFmcImZ7wrmsDuGgRvGEGJYEqp1ZM0FO2xIAt7Bo-nya9f4AStYd9xVwjFr4x74DR5R0HM98b77uNVAgnqIW0Xs_CPfOZ0WZjotku7adl1Q53N_vdz0Q155FNyd4dtYnZsZOY7aIKlZ30apL1PxAAVBNrtBqF5RaDwrP10hp4NTcR8NgopsnZQKuM3CVWbs9MD&cce=2&category=acrcp_v1_33&sig=AOD64_04138EgQR56zutMymRiPj6ISsviA&ctype=5&q=&nis=4&ved=2ahUKEwiPtM7fnvSYAxXr0gIHHYiiACsQ5bgDKAB6BAgMEAc&adurl=",
+      "platform": "google_ads"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "extName": {
+    "message": "CleanLink",
+    "description": "Nombre de la extensión"
+  },
+  "extDescription": {
+    "message": "Elimina trackers de marketing y de perfil del enlace copiado en tu portapapeles con un clic, 100 % en local.",
+    "description": "Descripción corta para Chrome Web Store y chrome://extensions"
+  },
+  "popupSubtitle": {
+    "message": "Limpia trackers 100 % en local",
+    "description": "Subtítulo del encabezado del popup"
+  },
+  "cleanButtonLabel": {
+    "message": "Limpiar enlace copiado",
+    "description": "Texto principal del botón de acción"
+  },
+  "cleanButtonWorking": {
+    "message": "Limpiando...",
+    "description": "Texto del botón mientras procesa el portapapeles"
+  },
+  "privacyBadge": {
+    "message": "100 % local · 0 peticiones de red",
+    "description": "Nota de privacidad en el pie del popup"
+  },
+  "detailsRemovedLabel": {
+    "message": "Trackers eliminados",
+    "description": "Etiqueta de la lista de parámetros eliminados"
+  },
+  "detailsUrlLabel": {
+    "message": "Enlace resultante",
+    "description": "Etiqueta del cuadro de URL resultante"
+  },
+  "statusLoadingTitle": {
+    "message": "Revisando portapapeles...",
+    "description": "Estado intermedio durante lectura"
+  },
+  "statusCleanedSingleTitle": {
+    "message": "1 tracker eliminado",
+    "description": "Título cuando se elimina 1 tracker"
+  },
+  "statusCleanedPluralTitle": {
+    "message": "$COUNT$ trackers eliminados",
+    "description": "Título cuando se eliminan múltiples trackers",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusCleanedMessage": {
+    "message": "El enlace limpio ya está copiado en tu portapapeles.",
+    "description": "Confirmación tras copiar el enlace saneado"
+  },
+  "statusAlreadyCleanTitle": {
+    "message": "El enlace ya está limpio",
+    "description": "Título cuando no se detectaron trackers"
+  },
+  "statusAlreadyCleanMessage": {
+    "message": "No se detectaron parámetros de rastreo.",
+    "description": "Mensaje cuando no se detectaron trackers"
+  },
+  "statusEmptyTitle": {
+    "message": "Portapapeles vacío",
+    "description": "Título cuando el portapapeles está vacío"
+  },
+  "statusEmptyMessage": {
+    "message": "Copia primero un enlace y vuelve a intentarlo.",
+    "description": "Mensaje guía cuando el portapapeles está vacío"
+  },
+  "statusInvalidTitle": {
+    "message": "Enlace no válido",
+    "description": "Título para contenido que no es URL HTTP/HTTPS"
+  },
+  "statusInvalidMalformed": {
+    "message": "El texto copiado no es una URL válida.",
+    "description": "Error cuando la cadena no parsea como URL"
+  },
+  "statusInvalidProtocol": {
+    "message": "Protocolo no soportado ($PROTOCOL$). Solo se admiten enlaces http:// o https://.",
+    "description": "Error cuando la URL usa un esquema no permitido",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "ftp:"
+      }
+    }
+  },
+  "statusShortenedTitle": {
+    "message": "Redirección oculta ($PLATFORM$)",
+    "description": "Título de advertencia para acortadores o anuncios con redirección en servidor",
+    "placeholders": {
+      "platform": {
+        "content": "$1",
+        "example": "Google Ads"
+      }
+    }
+  },
+  "statusShortenedTikTok": {
+    "message": "El rastro del usuario está oculto en la redirección del servidor de TikTok. Ábrelo primero en una pestaña (idealmente en incógnito), copia la URL completa y vuelve a limpiarlo.",
+    "description": "Guía para enlaces acortados de TikTok"
+  },
+  "statusShortenedAmazon": {
+    "message": "Este enlace acortado de Amazon puede ocultar un código ref o afiliado en la redirección. Ábrelo primero, copia la URL completa del producto y vuelve a limpiarlo.",
+    "description": "Guía para enlaces acortados de Amazon"
+  },
+  "statusShortenedGoogleAds": {
+    "message": "Este enlace patrocinado de Google Ads oculta la URL final en los servidores de Google (adurl vacío) y no puede extraerse sin abrirlo. Ábrelo primero, copia la URL de destino y vuelve a limpiarlo.",
+    "description": "Guía para enlaces patrocinados de Google Ads sin URL de destino embebida"
+  },
+  "statusErrorTitle": {
+    "message": "Error al acceder al portapapeles",
+    "description": "Título genérico de fallo de portapapeles"
+  },
+  "statusClipboardUnavailable": {
+    "message": "La API del portapapeles no está disponible en este contexto.",
+    "description": "Error si navigator.clipboard no existe"
+  },
+  "statusClipboardReadError": {
+    "message": "No se pudo leer el contenido del portapapeles.",
+    "description": "Error al leer el portapapeles"
+  },
+  "statusClipboardWriteError": {
+    "message": "Se limpió el enlace, pero no se pudo escribir de vuelta en el portapapeles.",
+    "description": "Error al escribir en el portapapeles"
+  },
+  "statusUnexpectedError": {
+    "message": "Ocurrió un error inesperado al procesar el enlace.",
+    "description": "Mensaje de error genérico"
+  }
+}
