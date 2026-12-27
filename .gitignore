@@ -2,11 +2,14 @@
 node_modules/
 beta-prototype/node_modules/
 
-# Salidas de build, cobertura y empaquetado
+# Salidas de build y cobertura
 dist/
 beta-prototype/dist/
 coverage/
-release/
+
+# Paquetes temporales (se incluye el .zip oficial listo para instalar en release/)
+*.zip
+!release/cleanlink-v*.zip
 
 # Archivos temporales y de sesión local
 beta-prototype/resume-session.txt
@@ -14,4 +17,3 @@ beta-prototype/resume-session.txt
 npm-debug.log*
 .DS_Store
 Thumbs.db
-*.zip
